@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Convest — Connect. Invest. Grow.</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f6f5ff;
+    --brand: #1800ad;
+    --brand-mid: #2e12d4;
+    --brand-light: #6b54ff;
+    --brand-pale: #e8e5ff;
+    --text: #0d0a2e;
+    --muted: #6b6891;
+    --white: #ffffff;
+    --border: #dbd8f8;
+    --success: #1800ad;
+    --error: #e53e3e;
+    --shadow: 0 4px 32px rgba(24, 0, 173, 0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ══════════════════════════════════════
+     LANDING PAGE
+  ══════════════════════════════════════ */
+  #landing {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 24px;
+  }
+  #landing.active { display: flex; }
+
+  /* Subtle radial glow behind logo area */
+  #landing::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107,84,255,0.13) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    pointer-events: none;
+  }
+
+  /* Decorative floating dots */
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(24,0,173,0.08);
+    pointer-events: none;
+  }
+  .dot-1 { width: 320px; height: 320px; top: -80px; right: -80px; }
+  .dot-2 { width: 180px; height: 180px; bottom: 60px; left: -50px; opacity: .5; }
+  .dot-3 { width: 60px; height: 60px; top: 30%; left: 8%; }
+  .dot-4 { width: 30px; height: 30px; bottom: 20%; right: 10%; }
+
+  .landing-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 680px;
+    animation: fadeUp .8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* LOGO */
+  .logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .logo-svg { width: 220px; height: auto; }
+
+  /* Tagline */
+  .tagline {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(26px, 5vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+  .tagline span { color: var(--brand); }
+
+  .sub {
+    font-size: clamp(15px, 2.2vw, 18px);
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 0 auto 44px;
+    font-weight: 400;
+  }
+
+  /* CTA */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--brand);
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 16px 36px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    box-shadow: 0 6px 30px rgba(24,0,173,0.28);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    background: var(--brand-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(24,0,173,0.36);
+  }
+  .btn-primary svg { transition: transform .2s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .pill-badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 52px;
+  }
+  .pill {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .pill strong { color: var(--brand); }
+
+  /* ══════════════════════════════════════
+     FORM PAGE
+  ══════════════════════════════════════ */
+  #form-page {
+    display: none;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+  #form-page.active { display: block; }
+
+  /* Top nav */
+  .form-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 40px;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo { width: 120px; height: auto; }
+  .back-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 14px; color: var(--muted); cursor: pointer;
+    background: none; border: none; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; transition: color .2s;
+  }
+  .back-btn:hover { color: var(--brand); }
+
+  /* Progress */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1.5px solid var(--border);
+    padding: 20px 40px;
+    position: sticky;
+    top: 69px;
+    z-index: 49;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .step-label {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--brand);
+  }
+  .step-count { font-size: 13px; color: var(--muted); }
+
+  .progress-bar-bg {
+    height: 4px;
+    background: var(--brand-pale);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand), var(--brand-light));
+    border-radius: 10px;
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* Step dots */
+  .step-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .step-dot {
+    flex: 1;
+    height: 3px;
+    border-radius: 10px;
+    background: var(--brand-pale);
+    transition: background .3s;
+  }
+  .step-dot.done { background: var(--brand); }
+  .step-dot.active { background: var(--brand-light); }
+
+  /* Form container */
+  .form-container {
+    max-width: 680px;
+    margin: 48px auto 0;
+    padding: 0 24px;
+  }
+
+  /* Section header */
+  .section-header {
+    margin-bottom: 36px;
+    animation: fadeUp .5s ease both;
+  }
+  .section-num {
+    display: inline-block;
+    background: var(--brand-pale);
+    color: var(--brand);
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Form fields */
+  .form-step { display: none; }
+  .form-step.active { display: block; animation: fadeUp .4s ease both; }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  label .opt {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+    margin-left: 4px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(24,0,173,0.10);
+  }
+  input::placeholder, textarea::placeholder { color: #b0aed0; }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.55;
+  }
+
+  /* Radio / Checkbox styled */
+  .radio-group, .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .radio-option, .check-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--white);
+    transition: border-color .2s, background .2s;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .radio-option:has(input:checked), .check-option:has(input:checked) {
+    border-color: var(--brand);
+    background: rgba(24,0,173,0.04);
+  }
+  .radio-option input, .check-option input {
+    width: 18px; height: 18px;
+    accent-color: var(--brand);
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Row layout */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+
+  /* Navigation buttons */
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1.5px solid var(--border);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 24px;
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+  .btn-next {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 32px;
+    border-radius: 100px;
+    background: var(--brand);
+    border: none;
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(24,0,173,0.22);
+    transition: background .2s, transform .2s, box-shadow .2s;
+    letter-spacing: -0.01em;
+  }
+  .btn-next:hover {
+    background: var(--brand-mid);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba(24,0,173,0.30);
+  }
+
+  /* Required field error state */
+  .field.error input,
+  .field.error textarea,
+  .field.error select {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(229,62,62,0.10);
+  }
+  .field-error-msg {
+    font-size: 12px;
+    color: var(--error);
+    display: none;
+  }
+  .field.error .field-error-msg { display: block; }
+
+  /* ── SUCCESS SCREEN ── */
+  #success-page {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 24px;
+  }
+  #success-page.active { display: flex; }
+
+  .success-icon {
+    width: 80px; height: 80px;
+    background: var(--brand-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .success-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+    color: var(--text);
+    animation: fadeUp .5s .2s ease both;
+  }
+  .success-sub {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 440px;
+    margin: 0 auto 36px;
+    animation: fadeUp .5s .3s ease both;
+  }
+
+  /* Spinner for submit */
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Note box */
+  .info-note {
+    background: var(--brand-pale);
+    border-left: 3px solid var(--brand);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--brand);
+    margin-bottom: 28px;
+    line-height: 1.55;
+  }
+
+  /* Responsive nav */
+  @media (max-width: 520px) {
+    .form-nav { padding: 18px 20px; }
+    .progress-wrap { padding: 16px 20px; }
+    .form-container { padding: 0 16px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════ -->
+<section id="landing" class="page active">
+  <div class="dot dot-1"></div>
+  <div class="dot dot-2"></div>
+  <div class="dot dot-3"></div>
+  <div class="dot dot-4"></div>
+
+  <div class="landing-inner">
+    <!-- LOGO -->
+    <div class="logo-wrap">
+      <span style="font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(42px,8vw,72px);color:#1800ad;letter-spacing:-0.04em;line-height:1;">CONVEST</span>
+    </div>
+
+    <h1 class="tagline">Where <span>great ideas</span><br/>meet the right investors.</h1>
+    <p class="sub">Convest connects ambitious Egyptian entrepreneurs with investors ready to fund the next big thing. Apply in minutes, pitch with confidence.</p>
+
+    <button class="btn-primary" onclick="showForm()">
+      Apply Now
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+
+    <div class="pill-badges">
+      <span class="pill">🇪🇬 Egypt-focused</span>
+      <span class="pill"><strong>6</strong> quick sections</span>
+      <span class="pill">100% confidential</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FORM PAGE
+══════════════════════════════════════ -->
+<section id="form-page" class="page">
+
+  <!-- Nav -->
+  <nav class="form-nav">
+    <span style="font-family:'Sora',sans-serif;font-weight:800;font-size:26px;color:#1800ad;letter-spacing:-0.04em;">CONVEST</span>
+    <button class="back-btn" onclick="showLanding()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to home
+    </button>
+  </nav>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span class="step-label" id="progress-label">Basic Info</span>
+      <span class="step-count" id="progress-count">Step 1 of 6</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill" style="width:16.6%"></div>
+    </div>
+    <div class="step-dots" id="step-dots"></div>
+  </div>
+
+  <!-- Form body -->
+  <div class="form-container">
+    <form id="convest-form" novalidate>
+
+      <!-- ── STEP 1: Basic Info ── -->
+      <div class="form-step active" data-step="1">
+        <div class="section-header">
+          <span class="section-num">Section 1 of 6</span>
+          <h2 class="section-title">Basic Info</h2>
+          <p class="section-desc">Let us know who you are. This stays completely confidential.</p>
+        </div>
+        <div class="field-group">
+          <div class="field-row">
+            <div class="field" data-required>
+              <label>Full Name</label>
+              <input type="text" name="full_name" placeholder="Ahmed Mohamed" />
+              <span class="field-error-msg">This field is required</span>
+            </div>
+            <div class="field" data-required>
+              <label>Phone Number</label>
+              <input type="tel" name="phone" placeholder="+20 10 0000 0000" />
+              <span class="field-error-msg">This field is required</span>
+            </div>
+          </div>
+          <div class="field" data-required>
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="ahmed@example.com" />
+            <span class="field-error-msg">Please enter a valid email</span>
+          </div>
+          <div class="field" data-required>
+            <label>Your Brand's Name</label>
+            <input type="text" name="brand_name" placeholder="e.g. Noor Skincare" />
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field">
+            <label>Instagram / Website Link <span class="opt">(optional)</span></label>
+            <input type="text" name="social_link" placeholder="https://instagram.com/yourbrand or your website" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <span></span>
+          <button type="button" class="btn-next" onclick="nextStep()">
+            Continue
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: Brand & Product ── -->
+      <div class="form-step" data-step="2">
+        <div class="section-header">
+          <span class="section-num">Section 2 of 6</span>
+          <h2 class="section-title">Brand & Product</h2>
+          <p class="section-desc">Help us understand your business. Be as specific as possible.</p>
+        </div>
+        <div class="field-group">
+          <div class="field" data-required>
+            <label>What does your brand sell?</label>
+            <textarea name="what_you_sell" placeholder="Describe your product or service in detail. E.g. Handmade organic skincare products targeting women aged 20–35…"></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field" data-required>
+            <label>Who is your target audience?</label>
+            <textarea name="target_audience" placeholder="Describe age, gender, location, interests, income level, etc."></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field" data-required>
+            <label>What makes your brand different from others?</label>
+            <textarea name="differentiator" placeholder="Your unique selling point, quality, price, story, technology…"></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field" data-required>
+            <label>How long have you been running this brand?</label>
+            <input type="text" name="brand_age" placeholder="e.g. 6 months, 2 years, just starting…" />
+            <span class="field-error-msg">This field is required</span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" onclick="prevStep()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-next" onclick="nextStep()">
+            Continue
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Traction ── -->
+      <div class="form-step" data-step="3">
+        <div class="section-header">
+          <span class="section-num">Section 3 of 6</span>
+          <h2 class="section-title">Traction</h2>
+          <p class="section-desc">If you haven't launched yet, you can leave this section empty — just click Continue.</p>
+        </div>
+        <div class="info-note">
+          💡 Haven't started your brand yet? No problem — skip this section entirely.
+        </div>
+        <div class="field-group">
+          <div class="field">
+            <label>Do you currently have any sales? If yes, what is your average monthly revenue? <span class="opt">(optional)</span></label>
+            <textarea name="sales_revenue" placeholder="e.g. Yes, around 15,000 EGP/month on average…"></textarea>
+          </div>
+          <div class="field">
+            <label>How many orders do you get per month? <span class="opt">(optional)</span></label>
+            <input type="text" name="orders_per_month" placeholder="e.g. 40–60 orders/month" />
+          </div>
+          <div class="field">
+            <label>What is your average engagement? (likes / comments) <span class="opt">(optional)</span></label>
+            <input type="text" name="engagement" placeholder="e.g. ~500 likes per post, 30–50 comments" />
+          </div>
+          <div class="field">
+            <label>Do you have returning customers? <span class="opt">(optional)</span></label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="returning_customers" value="Yes" /> Yes</label>
+              <label class="radio-option"><input type="radio" name="returning_customers" value="No" /> No</label>
+              <label class="radio-option"><input type="radio" name="returning_customers" value="Not sure" /> Not sure yet</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>What proof can you provide? <span class="opt">(screenshots, links, etc. — optional)</span></label>
+            <textarea name="proof" placeholder="Paste any links, describe screenshots you can share, mention any social media metrics…"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" onclick="prevStep()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-next" onclick="nextStep()">
+            Continue
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 4: Funding Details ── -->
+      <div class="form-step" data-step="4">
+        <div class="section-header">
+          <span class="section-num">Section 4 of 6</span>
+          <h2 class="section-title">Funding Details</h2>
+          <p class="section-desc">Tell us exactly what you need and what you're offering. Be as specific as possible — this is what investors will read.</p>
+        </div>
+        <div class="field-group">
+          <div class="field" data-required>
+            <label>How much investment are you looking for?</label>
+            <input type="text" name="investment_amount" placeholder="e.g. 100,000 EGP / $10,000 USD" />
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field" data-required>
+            <label>What will you use the money for? (Please be specific)</label>
+            <textarea name="money_usage" placeholder="e.g. 40% inventory, 30% marketing, 20% equipment, 10% operations…"></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field" data-required>
+            <label>How will this investment help you grow?</label>
+            <textarea name="growth_plan" placeholder="Describe projected growth, new markets, capacity increase…"></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field" data-required>
+            <label>What are you offering in return?</label>
+            <textarea name="offer_in_return" placeholder="e.g. 15% equity, profit sharing, revenue share model…"></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" onclick="prevStep()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-next" onclick="nextStep()">
+            Continue
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 5: More Info ── -->
+      <div class="form-step" data-step="5">
+        <div class="section-header">
+          <span class="section-num">Section 5 of 6</span>
+          <h2 class="section-title">More Info</h2>
+          <p class="section-desc">Help us understand your commitment and mindset.</p>
+        </div>
+        <div class="field-group">
+          <div class="field" data-required>
+            <label>Are you working on this full-time or part-time?</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="commitment" value="Full-time" /> Full-time</label>
+              <label class="radio-option"><input type="radio" name="commitment" value="Part-time" /> Part-time</label>
+              <label class="radio-option"><input type="radio" name="commitment" value="Planning to go full-time" /> Planning to go full-time after funding</label>
+            </div>
+            <span class="field-error-msg">Please select an option</span>
+          </div>
+          <div class="field" data-required>
+            <label>What is the biggest challenge you're facing right now?</label>
+            <textarea name="biggest_challenge" placeholder="e.g. Limited capital, can't afford ads, lack of warehouse space…"></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field" data-required>
+            <label>Why do you believe your brand will succeed?</label>
+            <textarea name="why_succeed" placeholder="Share your conviction, market insight, competitive edge…"></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+          <div class="field" data-required>
+            <label>What will you do if the business faces losses?</label>
+            <textarea name="if_losses" placeholder="Describe your contingency plan and risk management approach…"></textarea>
+            <span class="field-error-msg">This field is required</span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" onclick="prevStep()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-next" onclick="nextStep()">
+            Continue
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 6: Permissions ── -->
+      <div class="form-step" data-step="6">
+        <div class="section-header">
+          <span class="section-num">Section 6 of 6</span>
+          <h2 class="section-title">Permissions</h2>
+          <p class="section-desc">Almost there! These final questions help investors understand how ready you are to move forward.</p>
+        </div>
+        <div class="field-group">
+          <div class="field" data-required>
+            <label>Are you open to sharing your ID for verification?</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="id_verify" value="Yes" /> Yes</label>
+              <label class="radio-option"><input type="radio" name="id_verify" value="No" /> No</label>
+              <label class="radio-option"><input type="radio" name="id_verify" value="Maybe" /> I need more info first</label>
+            </div>
+            <span class="field-error-msg">Please select an option</span>
+          </div>
+          <div class="field" data-required>
+            <label>Are you open to signing a legal agreement?</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="legal_agreement" value="Yes" /> Yes</label>
+              <label class="radio-option"><input type="radio" name="legal_agreement" value="No" /> No</label>
+              <label class="radio-option"><input type="radio" name="legal_agreement" value="Maybe" /> I need to review it first</label>
+            </div>
+            <span class="field-error-msg">Please select an option</span>
+          </div>
+          <div class="field" data-required>
+            <label>Are you open to meeting investors if required?</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="meet_investors" value="Yes - in person" /> Yes, in person</label>
+              <label class="radio-option"><input type="radio" name="meet_investors" value="Yes - online only" /> Yes, online only</label>
+              <label class="radio-option"><input type="radio" name="meet_investors" value="Not sure" /> Not sure yet</label>
+            </div>
+            <span class="field-error-msg">Please select an option</span>
+          </div>
+          <div class="field" data-required>
+            <label>If we bring an investor, how quickly are you ready to move forward?</label>
+            <div class="radio-group">
+              <label class="radio-option"><input type="radio" name="readiness" value="Immediately" /> Immediately</label>
+              <label class="radio-option"><input type="radio" name="readiness" value="Within 1-2 weeks" /> Within 1–2 weeks</label>
+              <label class="radio-option"><input type="radio" name="readiness" value="Within a month" /> Within a month</label>
+              <label class="radio-option"><input type="radio" name="readiness" value="Need more time" /> Need more time</label>
+            </div>
+            <span class="field-error-msg">Please select an option</span>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-ghost" onclick="prevStep()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-next" id="submit-btn" onclick="submitForm()">
+            Submit Application
+            <div class="spinner" id="spinner"></div>
+            <svg id="submit-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     SUCCESS PAGE
+══════════════════════════════════════ -->
+<section id="success-page" class="page">
+  <div class="success-icon">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1800ad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <h2 class="success-title">Application Received!</h2>
+  <p class="success-sub">Thank you for applying to Convest. We've received your application and our team will review it carefully. We'll be in touch soon.</p>
+  <button class="btn-primary" onclick="showLanding()" style="margin-top:8px;">
+    Back to Home
+  </button>
+</section>
+
+
+<script>
+  // ── CONFIG ─────────────────────────────────────────────────────────────────
+  // To connect to Google Sheets:
+  // 1. Create a Google Sheet
+  // 2. Go to Extensions → Apps Script
+  // 3. Paste the Apps Script code (provided in instructions below)
+  // 4. Deploy as Web App (Anyone can access)
+  // 5. Replace the URL below with your deployment URL
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzeBbocj-xlToE5Q50VesB76ihn6hHj0FkMLxGI5E9J1BP0adJJj_eebvfYndcr2YIjpg/exec';
+  // ──────────────────────────────────────────────────────────────────────────
+
+  const STEP_LABELS = [
+    'Basic Info',
+    'Brand & Product',
+    'Traction',
+    'Funding Details',
+    'More Info',
+    'Permissions'
+  ];
+
+  let currentStep = 1;
+  const TOTAL_STEPS = 6;
+
+  // Build step dots
+  const dotsContainer = document.getElementById('step-dots');
+  for (let i = 1; i <= TOTAL_STEPS; i++) {
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i === 1 ? ' active' : '');
+    d.id = `dot-${i}`;
+    dotsContainer.appendChild(d);
+  }
+
+  function showForm() {
+    document.getElementById('landing').classList.remove('active');
+    document.getElementById('form-page').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showLanding() {
+    document.getElementById('form-page').classList.remove('active');
+    document.getElementById('success-page').classList.remove('active');
+    document.getElementById('landing').classList.add('active');
+    window.scrollTo(0, 0);
+    // Reset form
+    currentStep = 1;
+    goToStep(1);
+    document.getElementById('convest-form').reset();
+  }
+
+  function updateProgress() {
+    const pct = (currentStep / TOTAL_STEPS) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = STEP_LABELS[currentStep - 1];
+    document.getElementById('progress-count').textContent = `Step ${currentStep} of ${TOTAL_STEPS}`;
+    for (let i = 1; i <= TOTAL_STEPS; i++) {
+      const dot = document.getElementById(`dot-${i}`);
+      dot.className = 'step-dot' + (i < currentStep ? ' done' : i === currentStep ? ' active' : '');
+    }
+  }
+
+  function validateCurrentStep() {
+    const step = document.querySelector(`.form-step[data-step="${currentStep}"]`);
+    const requiredFields = step.querySelectorAll('[data-required]');
+    let valid = true;
+
+    requiredFields.forEach(field => {
+      field.classList.remove('error');
+      const input = field.querySelector('input:not([type="radio"]), textarea, select');
+      const radios = field.querySelectorAll('input[type="radio"]');
+
+      if (radios.length > 0) {
+        const checked = [...radios].some(r => r.checked);
+        if (!checked) { field.classList.add('error'); valid = false; }
+      } else if (input) {
+        const val = input.value.trim();
+        if (!val) { field.classList.add('error'); valid = false; }
+        // Basic email check
+        if (input.type === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          field.classList.add('error'); valid = false;
+        }
+      }
+    });
+
+    return valid;
+  }
+
+  function goToStep(n) {
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.querySelector(`.form-step[data-step="${n}"]`).classList.add('active');
+    currentStep = n;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextStep() {
+    if (!validateCurrentStep()) return;
+    if (currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
+  }
+
+  function prevStep() {
+    if (currentStep > 1) goToStep(currentStep - 1);
+  }
+
+  function collectFormData() {
+    const form = document.getElementById('convest-form');
+    const data = {};
+    const inputs = form.querySelectorAll('input:not([type="radio"]), textarea, select');
+    inputs.forEach(el => { if (el.name) data[el.name] = el.value.trim(); });
+    // Radios
+    const radioNames = [...new Set([...form.querySelectorAll('input[type="radio"]')].map(r => r.name))];
+    radioNames.forEach(name => {
+      const checked = form.querySelector(`input[name="${name}"]:checked`);
+      data[name] = checked ? checked.value : '';
+    });
+    data.submitted_at = new Date().toISOString();
+    return data;
+  }
+
+  async function submitForm() {
+    if (!validateCurrentStep()) return;
+
+    const btn = document.getElementById('submit-btn');
+    const spinner = document.getElementById('spinner');
+    const arrow = document.getElementById('submit-arrow');
+
+    btn.disabled = true;
+    spinner.style.display = 'block';
+    arrow.style.display = 'none';
+    btn.childNodes[0].textContent = 'Submitting…';
+
+    const data = collectFormData();
+
+    // Try to send to Google Apps Script
+    if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+      } catch (e) {
+        console.warn('Submission error:', e);
+      }
+    } else {
+      // Demo mode — log to console
+      console.log('📋 Convest Application Data:', data);
+      await new Promise(r => setTimeout(r, 1200));
+    }
+
+    // Show success
+    document.getElementById('form-page').classList.remove('active');
+    document.getElementById('success-page').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  updateProgress();
+</script>
+
+<!--
+════════════════════════════════════════════════════════════════
+  📊 GOOGLE SHEETS SETUP INSTRUCTIONS
+  To receive responses in Google Sheets:
+
+  1. Go to sheets.google.com → create a new sheet
+  2. Add headers in Row 1:
+     submitted_at | full_name | phone | email | brand_name | social_link |
+     what_you_sell | target_audience | differentiator | brand_age |
+     sales_revenue | orders_per_month | engagement | returning_customers | proof |
+     investment_amount | money_usage | growth_plan | offer_in_return |
+     commitment | biggest_challenge | why_succeed | if_losses |
+     id_verify | legal_agreement | meet_investors | readiness
+
+  3. Go to Extensions → Apps Script and paste this code:
+
+  function doPost(e) {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+    var headers = sheet.getRange(1,1,1,sheet.getLastColumn()).getValues()[0];
+    var row = headers.map(h => data[h] || '');
+    sheet.appendRow(row);
+    return ContentService.createTextOutput('OK');
+  }
+
+  4. Deploy: Click Deploy → New deployment → Web App
+     - Execute as: Me
+     - Who has access: Anyone
+     - Copy the deployment URL
+
+  5. Paste the URL in this file where it says:
+     const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+════════════════════════════════════════════════════════════════
+-->
+</body>
+</html>
